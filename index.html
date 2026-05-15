@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>100 primeros numeros primos</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: #102033;
+      background: linear-gradient(135deg, #dbeafe, #f8fafc 45%, #dcfce7);
+    }
+
+    main {
+      width: min(100%, 960px);
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+
+    header {
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 6vw, 4rem);
+      line-height: 1;
+    }
+
+    p {
+      margin: 0;
+      color: #475569;
+      font-size: 1.1rem;
+    }
+
+    .prime-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+      gap: 12px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .prime-list li {
+      padding: 14px 10px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+      font-weight: 700;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>100 primeros numeros primos</h1>
+      <p>Generados automaticamente con JavaScript.</p>
+    </header>
+
+    <ol id="primeList" class="prime-list" aria-label="Lista de los 100 primeros numeros primos"></ol>
+  </main>
+
+  <script>
+    const primeList = document.getElementById('primeList');
+
+    function isPrime(number) {
+      if (number < 2) {
+        return false;
+      }
+
+      for (let divisor = 2; divisor <= Math.sqrt(number); divisor++) {
+        if (number % divisor === 0) {
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    function getFirstPrimes(total) {
+      const primes = [];
+      let candidate = 2;
+
+      while (primes.length < total) {
+        if (isPrime(candidate)) {
+          primes.push(candidate);
+        }
+
+        candidate++;
+      }
+
+      return primes;
+    }
+
+    getFirstPrimes(100).forEach((prime) => {
+      const item = document.createElement('li');
+      item.textContent = prime;
+      primeList.appendChild(item);
+    });
+  </script>
+</body>
+</html>
